@@ -20,7 +20,11 @@
 
   // Shareable deep links: .../#whatsapp, #samsung, #browser open that tab.
   var hashTabs = { browser: 't-browser', whatsapp: 't-whatsapp', samsung: 't-samsung' };
+  // Guides used to be sections of the home page: old links such as #drive go to the guide's own page.
+  var guidePages = { send: 'send-by-link', drive: 'drive-link', youtube: 'youtube', graph: 'graph', map: 'technique-map', study: 'slow-motion', widget: 'widget' };
   function fromHash() {
+    var guide = document.getElementById('guides') && guidePages[location.hash.slice(1)];
+    if (guide) { location.replace(guide + '.html'); return; }
     var id = hashTabs[location.hash.slice(1)];
     if (id) {
       selectTab(id);

@@ -18,7 +18,7 @@
 <section id="privacy">
   <div class="wrap">
     <h1>Privacy policy</h1>
-    <p>JutsuNexus for Android. Last updated December 12, 2026. <a href="#he" lang="he">עברית</a></p>
+    <p>JutsuNexus for Android. Last updated December 25, 2026. <a href="#he" lang="he">עברית</a></p>
 
     <h2>The short version</h2>
     <p>Your library stays on your phone. JutsuNexus has no accounts of its own and no server that stores your data, and the developer never receives your library. Starting with version 1.9.1 (the Google Play version), the app is free and shows ads served by Google AdMob; the ad service collects some device data, described below. A one-time purchase removes the ads. Apart from that, your data goes somewhere else only when you choose to send it, or when you turn on update notifications (version 1.11.0 and later).</p>
@@ -62,7 +62,7 @@
     <p>From version 1.11.0, you can ask to be notified when a syllabus you subscribed to is updated, and the instructor who shares it can let subscribers know when they upload a new version. Notifications are delivered by Firebase Cloud Messaging (FCM), a Google service.</p>
     <ul>
       <li><b>If you turn notifications on</b> (after subscribing, or with the bell next to a syllabus in Nexus), the app registers with FCM. FCM gives this copy of the app a random ID and a delivery token, and records that it wants updates for that syllabus, identified by its Google Drive file ID. FCM doesn't receive your name, your email address or your library. Nothing is registered unless you turn notifications on.</li>
-      <li><b>In the JutsuNexus web app</b> (web version 1.8.0 and later), the bell is on the Import tab. Turning it on asks your browser for permission to show notifications and registers the browser with FCM's web push. Browsers can't ask FCM for a syllabus's updates themselves, so the web app sends the developer's notification relay the browser's FCM token and the syllabus's Drive file ID, and the relay passes them to FCM without keeping them. The notification is shown by the web app itself, in the language you chose there. On iPhone this works only after adding the web app to the Home Screen.</li>
+      <li><b>In the JutsuNexus web app</b> (web version 1.8.0 and later), the bell is in the Nexus tab. Turning it on asks your browser for permission to show notifications and registers the browser with FCM's web push. Browsers can't ask FCM for a syllabus's updates themselves, so the web app sends the developer's notification relay the browser's FCM token and the syllabus's Drive file ID, and the relay passes them to FCM without keeping them. The notification is shown by the web app itself, in the language you chose there. On iPhone this works only after adding the web app to the Home Screen.</li>
       <li><b>If you share a syllabus and leave Let subscribers know on</b>, then when you upload the latest changes the app sends the developer's notification relay the file's ID, the syllabus's name and a short-lived Drive access token. The relay asks Google Drive whether you own that file, and if you do, asks FCM to notify the people who turned notifications on for it. The relay has no storage: it keeps no record of the request, the token, the name or who was notified. It runs on Cloudflare Workers, so Cloudflare processes the request, including your IP address, to deliver it.</li>
       <li><b>The notification</b> contains the syllabus's name as the instructor named it, and nothing else from anyone's library. Notifications are not used for advertising, and the app doesn't use Firebase Analytics or send delivery statistics.</li>
     </ul>
@@ -81,7 +81,7 @@
     <ul>
       <li>Use <b>Stop sharing</b> in the app to delete a file from your Drive, or delete it in Drive yourself.</li>
       <li>Use <b>Sign out</b> in the app, and remove its access at <a href="https://myaccount.google.com/permissions">your Google Account permissions</a>.</li>
-      <li>Tap the bell next to a syllabus in Nexus to stop its notifications. Uninstalling the app removes its FCM registration from your phone. In the web app, tap the bell on the Import tab, or block the site's notifications in your browser.</li>
+      <li>Tap the bell next to a syllabus in Nexus to stop its notifications. Uninstalling the app removes its FCM registration from your phone. In the web app, tap the bell in the Nexus tab, or block the site's notifications in your browser.</li>
       <li>Uninstall the app to delete everything stored on your phone.</li>
     </ul>
 
@@ -104,7 +104,7 @@
       <li><b>שליחה בקישור (Send by link)</b> מעבירה את הקובץ ישירות מהטלפון שלכם בחיבור מוצפן, בלי לשמור אותו בדרך. הטלפונים המחוברים רואים זה את כתובת ה-IP של זה, וכל מי שיש לו את הקישור יכול להוריד כל עוד השליחה פועלת.</li>
       <li><b>שליחה בקישור Drive (Send by Drive link)</b> מעלה עותק ל-Google Drive שלכם, וכל מי שיש לו את הקישור יכול להוריד אותו עד שתלחצו <b>Stop sharing</b> או תמחקו את הקובץ.</li>
       <li><b>כניסה עם Google</b> היא רשות, ונדרשת רק לשליחה בקישור Drive. האפליקציה רואה רק את כתובת המייל שלכם ואת הקבצים שהיא עצמה יצרה, לא את שאר ה-Drive. המידע עובר ישירות בין הטלפון ל-Google, לא נמכר ולא משמש לפרסום או לאימון AI.</li>
-      <li><b>התראות על עדכונים:</b> מגרסה 1.11.0 אפשר לבקש התראה כשתוכנית לימוד שנרשמתם אליה התעדכנה. ההתראות נשלחות דרך Firebase Cloud Messaging של Google, שמקבל מזהה אקראי של האפליקציה ואת מזהה הקובץ ב-Drive, ולא את השם, המייל או הספרייה שלכם. שום דבר לא נרשם אם לא הפעלתם התראות. כשהמדריך מעלה גרסה חדשה עם <b>Let subscribers know</b>, האפליקציה שולחת לשרת ההעברה של המפתח (ב-Cloudflare) את מזהה הקובץ, השם ואסימון גישה זמני ל-Drive, כדי לוודא שהקובץ שלו. השרת לא שומר כלום. ההתראה מכילה רק את השם. מכבים בפעמון שליד תוכנית הלימוד ב-Nexus (באפליקציית האינטרנט: בלשונית הייבוא). באפליקציית האינטרנט, האפליקציה שולחת לשרת ההעברה גם את מזהה ה-FCM של הדפדפן, כדי לרשום אותו לעדכונים, והשרת לא שומר אותו.</li>
+      <li><b>התראות על עדכונים:</b> מגרסה 1.11.0 אפשר לבקש התראה כשתוכנית לימוד שנרשמתם אליה התעדכנה. ההתראות נשלחות דרך Firebase Cloud Messaging של Google, שמקבל מזהה אקראי של האפליקציה ואת מזהה הקובץ ב-Drive, ולא את השם, המייל או הספרייה שלכם. שום דבר לא נרשם אם לא הפעלתם התראות. כשהמדריך מעלה גרסה חדשה עם <b>Let subscribers know</b>, האפליקציה שולחת לשרת ההעברה של המפתח (ב-Cloudflare) את מזהה הקובץ, השם ואסימון גישה זמני ל-Drive, כדי לוודא שהקובץ שלו. השרת לא שומר כלום. ההתראה מכילה רק את השם. מכבים בפעמון שליד תוכנית הלימוד ב-Nexus. באפליקציית האינטרנט, האפליקציה שולחת לשרת ההעברה גם את מזהה ה-FCM של הדפדפן, כדי לרשום אותו לעדכונים, והשרת לא שומר אותו.</li>
       <li><b>הסרת מידע:</b> <b>Stop sharing</b> מוחק את הקובץ מה-Drive, <b>Sign out</b> מנתק את החשבון, ואת הגישה אפשר לבטל ב<a href="https://myaccount.google.com/permissions">הרשאות חשבון Google</a>. מחיקת האפליקציה מוחקת את כל מה שבטלפון.</li>
       <li><b>שאלות:</b> במייל <a href="mailto:ehudsuryanodev@gmail.com" dir="ltr">ehudsuryanodev@gmail.com</a>, או <a href="https://github.com/ehudsuryano/jutsunexus-app/issues">פתחו Issue ב-GitHub</a>. זה פומבי, אז אל תכתבו שם פרטים אישיים.</li>
     </ul>
@@ -114,6 +114,7 @@
 </main>
 <footer>
   <div class="wrap">JutsuNexus · <a href="./">עברית</a> · <a href="en/">English</a></div>
+  <p class="tip"><a href="https://paypal.me/ehudsuryano" target="_blank" rel="noopener noreferrer">Support JutsuNexus: leave a tip with PayPal</a></p>
 </footer>
 </body>
 </html>
